@@ -1,0 +1,636 @@
+html {
+    background: white;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    opacity: 1;
+    filter: blur(0px);
+    transition: opacity 0.5s ease, filter 0.5s ease;
+}
+body.fade-out {
+    opacity: 0;
+    filter: blur(10px) scale(0.98);
+}
+
+.poem {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: large;
+    line-height: 35px;
+}
+.poem-title{
+    margin-left:3cm;
+}
+
+.poem-list{
+    display:flex;
+    gap:20px;
+    padding:10px;
+    font-weight: bold;
+    justify-content: center;
+    background-color: transparent;
+    border:1px solid #cbb6f7;
+
+}
+a{
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    padding: 15px 0;
+    display:inline-block;
+     transition:0.3s ease;
+}
+a:hover {
+    color: #8e7cc3;
+    transform: translateY(-4px);
+}
+.intro{
+    padding:10px;
+    margin-left: 10px;
+    font-size: medium;
+}
+.banner {
+    position: relative;
+    width: 100%;
+}
+
+.landscape-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.nav-bar{
+    position:absolute;
+    top:20px;
+    left:30px;
+    z-index:10;
+}
+
+.nav-bar a {
+    margin-right: 25px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    letter-spacing: 0.3px;
+
+    transition: all 0.3s ease; 
+    display: inline-block;    
+}
+
+.nav-bar a:hover {
+    color: grey;
+    transform: translateY(-4px);
+}
+
+.contact-links {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-links a {
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.contact-links a:hover {
+    color: #8e7cc3;
+}
+
+.info-page {
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.9),
+        rgba(255,255,255,0.2)),
+    url("images\bg.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+.info-page .poem-container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 35px 50px;
+    border-radius: 8px;
+    max-width: 1500px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.info-page .poem-header h1 {
+    font-size: 40px;
+    letter-spacing: 1px;
+    color: black;
+}
+.info-page .underline {
+    background: black;
+}
+.nav-bar a.active {
+    color: #8e7cc3;
+    border-bottom: 2px solid #8e7cc3;
+}
+
+.search-box {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    width: 240px;
+    background: rgba(255,255,255,0.9);
+    height: 40px;
+    padding: 8px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.search-box:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.search-txt{
+    border:none;
+    background: none;
+    outline: none;
+    float:left;
+    color:black;
+    font-size:16px;
+    line-height:30px;
+    letter-spacing: 0.6px;
+}
+.search-box .search-txt{
+    width:190px;
+    padding:0 6px;
+}
+.search-btn{
+    text-decoration: none;
+    background: #ffff;
+    color:black;
+    display:flex;
+    float:right;
+    justify-content:center;
+    width:20px;
+    height: 10px;;
+}
+#suggestions {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 240px;
+    background: white;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 999;
+    overflow: hidden;
+}
+
+#suggestions li {
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#suggestions li:hover {
+    background: #f0ebff;
+}
+.poem-sec{
+    padding:100px 12%;
+    background:linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0)8%),url("images/bgg1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat:no-repeat;
+}
+.poem-cont{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+}
+.poem-imag{
+    flex:1;
+}
+.poem-imag img{
+    width:100%;
+    max-width:500px;
+    border-radius: 12px;
+}
+
+.poem-content {
+    flex: 1;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;  
+}
+
+.poem-content h2 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: black;
+    text-align: center;
+}
+
+.poem-lines {
+    font-size: 18px;
+    line-height: 2;
+    font-weight: 500;
+    font-style: italic;
+    color: black;
+}
+
+.features{
+    margin-top:100px;
+    padding:40px;
+    background: transparent;
+}
+.feature-card{
+    display:flex;
+    align-items: center;
+    gap:40px;
+    background: white;
+    padding:30px;
+    margin-bottom: 40px;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+.feature-card img{
+    width:220px;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 4px;
+}
+.feature-text h3{
+    margin-bottom: 10px;
+    font-size: 22px;
+    color:black;
+}
+.feature-text p{
+    line-height: 1.8;
+    color:#333;
+}
+.poem-page {
+    background: linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 10%), url("images/bgg1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family:'Cormorant Garamond', serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+    position: relative;
+}
+
+
+.home-btn {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+}
+
+.home-btn a {
+    text-decoration: none;
+    font-weight: bold;
+    color: black;
+}
+
+.home-btn a:hover {
+    color: #8e7cc3;
+}
+
+.poem-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.poem-header h1 {
+    font-size: 42px;
+    letter-spacing: 1px;
+    color: #3a2f1f;
+    font-weight: 600;
+    text-shadow: 0 2px 12px rgba(142,124,195,0.15);
+    font-family: 'Cormorant Garamond', serif;
+}
+.underline {
+    width: 70px;
+    height: 3px;
+    background: #8e7cc3;
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+.poem-container {
+    position: relative;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(12px);
+    padding: 50px 60px;
+    border-radius: 18px;
+    max-width: 760px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: 0.4s ease;
+    
+}
+
+.poem-container:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+.poem-text {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 2;
+    font-style: italic;
+    white-space: pre-wrap;
+    letter-spacing: 0.5px;
+    color: #222;
+    animation: textBreath 5s ease-in-out infinite;
+}
+.reading-time {
+
+    text-align: right;
+
+    margin-top: 18px;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    color: rgba(0,0,0,0.42);
+
+    font-style: italic;
+}
+@keyframes textBreath {
+
+    0% {
+        opacity: 0.92;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.92;
+    }
+}
+
+.pagination {
+    margin-top: 60px;
+    display: flex;
+    gap: 40px;
+}
+
+.pagination a {
+    text-decoration: none;
+    color: black;
+    border: 1px solid #8e7cc3;
+    padding: 10px 20px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.pagination a:hover {
+    background: #8e7cc3;
+    color: white;
+    box-shadow: 0 0 10px #8e7cc3;
+}
+
+.search-box:focus-within {
+    box-shadow: 0 0 12px rgba(142, 124, 195, 0.6);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background: grey;
+    border-radius: 10px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.reverse {
+    flex-direction: row-reverse;
+}
+
+.feature-text {
+    flex: 5;
+}
+
+.feature-img {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.feature-img img {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.reverse .feature-text {
+    text-align: right;
+}
+
+.page-end {
+    margin-top: 25px;
+    padding: 60px 20px 30px;
+    text-align: center;
+    background: linear-gradient(to top, #f5f0e6, transparent);
+}
+.closing-line {
+    font-style: italic;
+    font-size: 18px;
+    color: #4b3f2f;
+    margin-bottom: 25px;
+    opacity: 0.85;
+}
+
+.social-links {
+    margin-bottom: 20px;
+}
+
+.social-links a {
+    margin: 0 12px;
+    font-size: 18px;
+    color: #555;
+    transition: 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #8e7cc3;
+    transform: translateY(-2px);
+}
+
+.footer p {
+    font-size: 14px;
+    color: #777;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: white;
+    color: black;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 50%;
+    font-size: 14px;
+    cursor: pointer;
+    display: none;
+    transition: transform 0.3s ease;
+}
+#backToTop:hover {
+    transform: translateY(-5px);
+}
+.feature-card {
+    transition: 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+.fade-in {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#pageTransition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    z-index: 9999;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.5s ease, filter 0.5s ease;
+    filter: blur(0px);
+}
+
+#pageTransition.active {
+    opacity: 1;
+    filter: blur(8px);
+}
+
+@supports not (backdrop-filter: blur(12px)) {
+    .poem-container {
+        background: rgba(255,255,255,0.6);
+    }
+}
+@media (max-width: 768px) {
+
+    .nav-bar {
+        position: static;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .nav-bar a {
+        display: block;
+        margin: 8px 0;
+    }
+
+    .search-box {
+        position: static;
+        margin: 15px auto;
+        width: 90%;
+    }
+
+    .poem-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .poem-list p {
+        width: 90%;
+        text-align: center;
+    }
+
+    .feature-card,
+    .row {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .feature-img img {
+        width: 70%;
+        height: auto;
+    }
+
+    .reverse .feature-text {
+        text-align: center;
+    }
+
+    .poem-cont {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .poem-container {
+        width: 90%;
+        padding: 20px;
+    }
+    #backToTop {
+        bottom: 20px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+    }
+     .poem-cont{
+        flex-direction: column;
+        text-align: center;
+    }
+    .poem-imag img{
+        max-width:100%;
+    }
+     .poem-container {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .poem-text {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    .poem-page{
+        background-attachment: scroll;
+    }
+
+    .pagination {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+}

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Still Verse | Poetry Collections</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+        <link rel="icon" type="image/png" href="images/favicon.jpeg">
+
+    </head>
+<body>
+    <hr>
+<div class="banner">
+    <div class="nav-bar">
+    <a href="index.html" class="active">HOME</a>
+    <a href="about.html">ABOUT US</a>
+    <a href="contact.html">CONTACT</a>
+</div>
+
+    <img src="images/purple__(3).jpeg" class="landscape-img">  
+
+    <div class="search-box">
+        <input type="text" id="searchInput" class="search-txt" placeholder="Search Poem">
+        <a class="search-btn" onclick="searchPoem()">
+            <i class="fas fa-search"></i>
+        </a>
+        <ul id="suggestions"></ul>
+    </div>
+</div>
+        <div class="poem-list" >
+            <p><a href="poems/dripping_darkness.html">DRIPPING DARKNESS | </a></p>
+            <p><a href="poems/lost_glad.html">LOST GLAD | </a></p>
+            <p><a href="poems/peace_in_solitude.html">SOLITUDE | </a></p>
+            <p><a href="poems/before_it_fades.html">BEFORE IT FADES | </a></p>
+            <p><a href="poems/after_the_storm.html">AFTER THE STORM | </a></p>
+            <p><a href="poems/the_cure_within.html">CURE WITHIN | </a></p>
+            <p><a href="poems/longing.html">LONGING | </a></p>
+            <p><a href="poems/weight_of_choices.html">WEIGHT OF CHOICE | </a></p>
+            <p><a href="poems/strength_in_silence.html">IN SILENCE | </a></p>
+            <p><a href="poems/dark_eve.html">DARK EVE | </a></p>
+        </div>
+    <div class="intro">
+    <p>
+        This website contains a collection of poems written by Akshaya, capturing thoughts and emotions through words developed over the time. This space is created to present original work as a part of personal creative expression.
+    </p>
+    <hr>
+    </div>
+    <section class="poem-sec">
+        <div class="poem-cont fade-in">
+            <div class="poem-imag">
+                <img src="images/collage.png">
+            </div>
+            <div class="poem-content">
+                <h2>THOUGHT OF THE MOMENT</h2>
+                <pre class="poem-lines">
+                    
+                    "You are your own cure-
+                    even when fading feels familiar
+                    and darkness feels permanent"
+                    <br>
+                    "Every absence has its reason
+                    and every presence leaves a mark"
+                </pre>
+            </div>
+        </div>
+       <section class="features">
+
+    <div class="feature-card row fade-in">
+        <div class="feature-text">
+            <h3>WORDS THAT LINGER</h3>
+            <p>
+                Some words are not meant to be read once and forgotten. 
+                They stay, echoing quietly in the corners of the mind. 
+                Poetry has a way of returning to us — in silence, in solitude.
+            </p>
+        </div>
+                                 
+        <div class="feature-img">
+            <img src="images/blk(1).jpg">
+        </div>
+    </div>
+
+    <div class="feature-card row reverse fade-in">
+        <div class="feature-text">
+            <h3>THE ART OF FEELING</h3>
+            <p>
+                In a world that often rushes past emotions, poetry invites us to pause.  
+                To feel deeply and understand quietly !!
+            </p>
+        </div>
+
+        <div class="feature-img">
+            <img src="images/blk(3).jpg">
+        </div>
+    </div>
+
+</section>
+        
+    </section>
+   </section>
+<script>
+const poemsData = [
+    { name: "Dripping Darkness", keywords: ["dripping darkness", "dark", "darkness"], link: "poems/dripping_darkness.html" },
+    { name: "Lost Glad", keywords: ["lost glad", "lost", "sad","loss","sadness"], link: "poems/lost_glad.html" },
+    { name: "Solitude", keywords: ["solitude", "alone", "silence","lonely"], link: "poems/peace_in_solitude.html" },
+    { name: "Before It Fades", keywords: ["before it fades", "fade", "fading"], link: "poems/before_it_fades.html" },
+    { name: "After The Storm", keywords: ["after the storm", "storm", "calm","peace"], link: "poems/after_the_storm.html" },
+    { name: "Cure Within", keywords: ["cure within", "cure", "healing","recover"], link: "poems/the_cure_within.html" },
+    { name: "Longing", keywords: ["longing", "miss", "desire","love"], link: "poems/longing.html" },
+    { name: "Weight Of Choice", keywords: ["weight of choice", "choice", "decision","confused"], link: "poems/weight_of_choices.html" },
+    { name: "In Silence", keywords: ["in silence", "silent", "quiet","mute"], link: "poems/strength_in_silence.html" },
+    { name: "Dark Eve", keywords: ["dark eve", "night", "evening","late"], link: "poems/dark_eve.html" }
+];
+
+document.getElementById("searchInput").addEventListener("input", function () {
+    let input = this.value.toLowerCase().trim();
+    let suggestionsBox = document.getElementById("suggestions");
+
+    suggestionsBox.innerHTML = "";
+
+    if (input === "") return;
+
+    let results = [];
+    let usedRoots = new Set();
+
+    for (let poem of poemsData) {
+
+        let title = poem.name.toLowerCase();
+
+        if (title.startsWith(input)) {
+            let root = title.substring(0, 4); 
+
+            if (!usedRoots.has(root)) {
+                usedRoots.add(root);
+                results.push({ text: poem.name, link: poem.link });
+            }
+        }
+
+        for (let keyword of poem.keywords) {
+            let key = keyword.toLowerCase();
+
+            if (key.startsWith(input)) {
+                let root = key.substring(0, 4);
+
+                if (!usedRoots.has(root)) {
+                    usedRoots.add(root);
+                    results.push({ text: keyword, link: poem.link });
+                }
+            }
+        }
+    }
+
+    results = results.slice(0, 3);
+
+    results.forEach(item => {
+        let li = document.createElement("li");
+        li.textContent = item.text;
+
+        li.onclick = () => {
+            window.location.href = item.link;
+        };
+
+        suggestionsBox.appendChild(li);
+    });
+});
+</script>
+<div class="page-end">
+
+    <p class="closing-line" id="quote"></p>
+
+    <div class="social-links">
+        <a href="https://instagram.com/akshaya_thirunavukarasu"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/akshaya4043" ><i class="fab fa-twitter"></i></a>
+        <a href="https://pin.it/4K7sFX37L"><i class="fab fa-pinterest"></i></a>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Stillverse • Written in silence</p>
+    </div>
+
+</div>
+
+<button id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+</button>
+<script>
+window.onscroll = function() {
+    let btn = document.getElementById("backToTop");
+
+    if (document.documentElement.scrollTop > 200) {
+        btn.style.display = "block";
+    } else {
+        btn.style.display = "none";
+    }
+};
+
+document.getElementById("backToTop").onclick = function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+};
+</script>
+<script>
+const elements = document.querySelectorAll(".fade-in");
+
+function revealOnScroll() {
+    elements.forEach(el => {
+        const position = el.getBoundingClientRect().top;
+
+        if (position < window.innerHeight - 80) {
+            el.classList.add("show");
+        }
+    });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+
+revealOnScroll();
+</script>
+<script>
+
+const quotes = [
+
+"Some silences stay forever.",
+
+"Even fading things leave traces.",
+
+"Not every storm asks permission.",
+
+"Soft hearts survive loudly.",
+
+"Stillness speaks too.",
+
+"The quietest feelings echo longest.",
+
+"Some memories arrive like rain.",
+
+"Darkness also has poetry.",
+
+"Healing rarely happens loudly.",
+
+"Even broken skies become beautiful."
+
+];
+
+document.getElementById("quote").innerText =
+quotes[Math.floor(Math.random() * quotes.length)];
+
+</script>
+</body>
+</html>

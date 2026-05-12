@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LONGING</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/png" href="../images/favicon.jpeg">
+</head>
+
+<body class="poem-page">
+    <div id="pageTransition"></div>
+
+    <div class="home-btn">
+        <a href="../index.html">← HOME</a>
+    </div>
+
+    <div class="poem-header">
+        <h1>LONGING</h1>
+        <div class="underline"></div>
+    </div>
+
+    <div class="poem-container">
+        <pre class="poem-text">
+Longing from the day,
+When your ray lefts me.
+More and more hurts 
+Reminds all your say,
+Which may pave a way
+Beyond the limit.
+Day passes, but still
+Longing from your paved way
+In search of your ray!!
+        </pre>
+        <div class="reading-time" id="readingTimer">
+    00:00
+</div>
+    </div>
+
+    <div class="pagination">
+        <a href="the_cure_within.html">← Previous</a>
+        <a href="weight_of_choices.html">Next →</a>
+    </div>
+<script>
+const overlay = document.getElementById("pageTransition");
+
+document.querySelectorAll(".pagination a").forEach(link => {
+    link.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const target = this.href;
+
+        overlay.classList.add("active");
+
+        setTimeout(() => {
+            window.location.href = target;
+        }, 500);
+    });
+});
+</script>
+<script>
+window.addEventListener("pageshow", () => {
+    const overlay = document.getElementById("pageTransition");
+    if (overlay) overlay.classList.remove("active");
+});
+</script>
+<script>
+
+const poemKey =
+window.location.pathname;
+
+let seconds =
+sessionStorage.getItem(poemKey);
+
+if (!seconds) {
+    seconds = 0;
+}
+
+seconds = parseInt(seconds);
+
+function updateTimer() {
+
+    let mins = Math.floor(seconds / 60);
+    let secs = seconds % 60;
+
+    mins = String(mins).padStart(2, '0');
+    secs = String(secs).padStart(2, '0');
+
+    document.getElementById("readingTimer").innerText =
+    `${mins}:${secs}`;
+}
+
+updateTimer();
+
+setInterval(() => {
+
+    seconds++;
+
+    sessionStorage.setItem(poemKey, seconds);
+
+    updateTimer();
+
+}, 1000);
+
+window.addEventListener("beforeunload", () => {
+
+    if (
+        performance.navigation.type === 1
+    ) {
+
+        sessionStorage.removeItem(poemKey);
+    }
+});
+
+</script>
+</body>
+</html>
